@@ -1,5 +1,8 @@
 # Changelog
 
+# 1.1.0
+- add speech control + update readme
+
 # 0.1.0
 - First standalone release, extracted from the lead research chat on miguelslist.com (`/leads_agent/`).
 - ChatGPT-style page: one message box, live agent steps (searches, pages read, thinking) with elapsed time, Markdown replies, wide lead tables with a sticky header, and leads.csv as a downloadable file card.

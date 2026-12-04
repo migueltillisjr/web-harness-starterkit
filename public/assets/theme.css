@@ -1,0 +1,45 @@
+/* web_harness_starterkit theme: design tokens and the few shared components the chat uses (brand mark, help panel, avatar).
+   Change the --ws-* values to rebrand. chat.css loads after this file. */
+:root {
+  --ws-bg: #0b0f0d;
+  --ws-glow: rgba(184, 242, 166, .12);
+  --ws-surface: #131916;
+  --ws-raised: #1a221e;
+  --ws-input: #0e1411;
+  --ws-line: rgba(255, 255, 255, .11);
+  --ws-line-strong: rgba(255, 255, 255, .28);
+  --ws-text: #f3f5f1;
+  --ws-muted: #b1bcb5;
+  --ws-accent: #b8f2a6;
+  --ws-accent-soft: rgba(184, 242, 166, .1);
+  --ws-on-accent: #0c1a10;
+  --ws-focus: #f4cf74;
+  --ws-display: 'Sora', 'Trebuchet MS', sans-serif;
+  --ws-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; overflow-x: clip; color: var(--ws-text); background: radial-gradient(56rem 30rem at 50% -6rem, var(--ws-glow), transparent 72%), var(--ws-bg); background-repeat: no-repeat; font-family: var(--ws-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a, button { color: var(--ws-accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--ws-focus); outline-offset: 3px; }
+
+/* Brand */
+.ws-brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--ws-text); font-family: var(--ws-display); font-size: .875rem; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
+.ws-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; color: var(--ws-on-accent); background: var(--ws-accent); font-size: .875rem; font-weight: 800; letter-spacing: -.04em; }
+
+/* Help disclosure (the ? button) */
+.agent-help summary { border-radius: 50%; }
+.agent-help summary span { width: 36px; height: 36px; border-radius: 50%; border-color: var(--ws-line-strong); color: var(--ws-accent); font-size: .9375rem; }
+.agent-help summary:hover span { background: var(--ws-accent-soft); }
+.agent-help-panel { padding: 22px; border: 1px solid var(--ws-line-strong); border-radius: 16px; color: var(--ws-text); background: var(--ws-raised); font-size: .9375rem; line-height: 1.65; }
+.agent-help-panel h2 { font-family: var(--ws-display); }
+.agent-help-panel p { color: var(--ws-muted); font-size: .9375rem; }
+
+/* Agent avatar and live pulse */
+.agent-avatar { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; color: var(--ws-on-accent); background: var(--ws-accent); font-family: var(--ws-display); font-size: .6875rem; font-weight: 700; letter-spacing: .02em; box-shadow: 0 0 0 3px var(--ws-accent-soft); }
+@keyframes agent-pulse { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.8); } }
+
+@media (forced-colors: active) {
+  .agent-help summary span { border: 1px solid ButtonText; }
+}

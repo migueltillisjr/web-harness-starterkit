@@ -1,0 +1,53 @@
+Copyright (c) 2026 Miguel Tillis Jr. (Miguel's List). All rights reserved.
+
+PROPRIETARY AND CONFIDENTIAL
+
+This repository and all of its contents, including but not limited to source
+code, object code, agent instructions, prompts, configurations, schemas,
+documentation, designs, text, graphics, data, and other materials
+(collectively, the "Software"), are the proprietary property of the copyright
+holder and are protected by United States copyright law, international
+copyright treaties, and other applicable intellectual property laws.
+
+No license or other right is granted, expressly or by implication, estoppel,
+or otherwise, to any person or entity under any copyright, patent, trademark,
+trade secret, or other intellectual property right of the copyright holder,
+except as expressly set out in a separate written agreement signed by the
+copyright holder.
+
+Without such prior written permission, you may not, in whole or in part:
+
+  1. copy, reproduce, or duplicate the Software;
+  2. modify, adapt, translate, or create derivative works of the Software;
+  3. distribute, publish, sublicense, sell, rent, lease, lend, or otherwise
+     transfer or make the Software available to any third party;
+  4. host, deploy, or operate the Software, or offer it as a service;
+  5. reverse engineer, decompile, or disassemble the Software, except to the
+     extent such restriction is prohibited by applicable law;
+  6. use the Software, or any part of it, to train, fine-tune, or evaluate
+     machine learning or artificial intelligence models; or
+  7. remove, alter, or obscure any copyright, trademark, or proprietary
+     notice contained in the Software.
+
+Access to this repository, whether authorized or not, does not transfer any
+ownership or license rights. Any authorized access is granted solely for the
+purpose specified by the copyright holder and may be revoked at any time.
+
+"Miguel's List" and associated names, logos, and marks are trademarks of the
+copyright holder. No right to use them is granted.
+
+Third-party components included in or used by the Software are subject to
+their own license terms, which remain in effect for those components only.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.
+
+Unauthorized use, reproduction, or distribution of the Software may result in
+civil and criminal penalties and will be prosecuted to the maximum extent
+permitted by law.
+
+For licensing inquiries, contact the copyright holder through miguelslist.com.

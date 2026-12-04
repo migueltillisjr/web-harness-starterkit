@@ -1,0 +1,6 @@
+# Copy to .dev.vars (gitignored) for `npm run dev`. Never commit real keys.
+# Create a key at https://console.anthropic.com/settings/keys
+ANTHROPIC_API_KEY=sk-ant-REPLACE_ME
+
+# Optional: runs allowed per UTC day across the whole site (default 200). 0 turns chat off.
+CHAT_DAILY_CAP=5

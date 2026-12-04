@@ -13,6 +13,7 @@ Screenshots are from `npm run demo` (sample data).
 ## Features
 
 - **One message box, no sign-in.** A single conversation per visit; follow-up messages refine the results. Nothing is saved: the chat is deleted when the visitor leaves.
+- **Voice input.** A microphone button in the message box turns speech into text using the browser's built-in speech recognition. Visitors can edit the text before sending it. The button only appears in browsers that support speech recognition, such as Chrome, Edge and Safari. Some browsers send the audio to their maker to transcribe it; the ? panel tells visitors this.
 - **Live agent steps.** Each web search and page read appears as it runs, with result counts, a short reasoning note, and elapsed time; steps fold into one line when the reply is done.
 - **The agent is Markdown.** The files in [`public/agent/`](public/agent/) are the agent's instructions. Edit them to change its behavior; the code holds no prompt text.
 - **Readable results.** Markdown replies with wide tables (sticky header, sideways scroll), and the CSV as a file card with Download and Copy.

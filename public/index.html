@@ -29,6 +29,7 @@
         </ol>
         <p>The agent researches and drafts only. It never contacts businesses or submits forms.</p>
         <p>Your messages are sent to Anthropic’s Claude to run the research. This chat isn’t saved: it’s deleted when you leave the page, or after an hour without activity. Reload the page to start over. Don’t include personal or confidential information.</p>
+        <p>Tap the microphone to speak your request instead of typing. Voice input uses your browser’s built-in speech recognition, which may send your audio to the browser maker (for example Google in Chrome) to transcribe it.</p>
         <p>The agent’s instructions are public: <a href="agent/CLAUDE.md">read the agent files</a>.</p>
         <p>Press Escape or tap ? again to close.</p>
       </div>
@@ -55,6 +56,9 @@
     <label class="composer-label" for="composer-input">Message the lead research agent</label>
     <div class="composer-box">
       <textarea id="composer-input" rows="1" maxlength="2000" placeholder="Describe the leads you want and where…" aria-describedby="composer-count composer-disclosure" enterkeyhint="send"></textarea>
+      <button class="mic-button" id="mic-button" type="button" aria-label="Speak your message" aria-pressed="false" title="Speak your message" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
       <button class="send-button" id="send-button" type="submit" aria-label="Send" disabled>
         <svg class="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         <svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>

@@ -339,12 +339,72 @@
     updateComposer();
   }
 
+  // --- Voice input (browser speech recognition; the button stays hidden where it isn't supported) ---
+
+  const micButton = $('mic-button');
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const voice = {recognition:null, base:''};
+
+  function stopListening() {
+    if (voice.recognition) voice.recognition.stop();
+  }
+
+  function setListening(on) {
+    micButton.classList.toggle('is-listening', on);
+    micButton.setAttribute('aria-pressed', String(on));
+    micButton.setAttribute('aria-label', on ? 'Stop listening' : 'Speak your message');
+    micButton.title = on ? 'Stop listening' : 'Speak your message';
+  }
+
+  function startListening() {
+    if (voice.recognition || state.running || !state.available) return;
+    const recognition = new Recognition();
+    recognition.lang = navigator.language || 'en-US';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    voice.base = input.value.trim();
+    recognition.addEventListener('result', event => {
+      let heard = '';
+      for (const result of event.results) heard += result[0].transcript;
+      heard = heard.trim();
+      input.value = `${voice.base}${voice.base && heard ? ' ' : ''}${heard}`.slice(0, maxText);
+      updateComposer();
+    });
+    recognition.addEventListener('error', event => {
+      const messages = {
+        'not-allowed':'Microphone access was blocked. Allow it in your browser settings to use voice input.',
+        'service-not-allowed':'Voice input isn’t available in this browser.',
+        'audio-capture':'No microphone was found.',
+        'network':'Voice input needs a network connection.',
+      };
+      if (messages[event.error]) announce(messages[event.error]);
+    });
+    recognition.addEventListener('end', () => {
+      voice.recognition = null;
+      setListening(false);
+      if (state.running) return;
+      announce('Stopped listening.');
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    });
+    voice.recognition = recognition;
+    try { recognition.start(); } catch { voice.recognition = null; return; }
+    setListening(true);
+    announce('Listening. Speak your request.');
+  }
+
+  if (Recognition) {
+    micButton.hidden = false;
+    micButton.addEventListener('click', () => voice.recognition ? stopListening() : startListening());
+  }
+
   function startConversationView() {
     document.body.classList.remove('is-empty');
   }
 
   async function send(text) {
     if (state.running || !state.available) return;
+    stopListening();
     const controller = new AbortController();
     setRunning(controller);
     startConversationView();
@@ -422,6 +482,7 @@
     count.textContent = input.value.length >= maxText * .8 ? `${input.value.length.toLocaleString()} / ${maxText.toLocaleString()}` : '';
     count.classList.toggle('is-near', input.value.length >= maxText * .95);
     sendButton.disabled = !state.available || (!state.running && !input.value.trim());
+    micButton.disabled = !state.available || Boolean(state.running);
   }
 
   input.addEventListener('input', updateComposer);
